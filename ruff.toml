@@ -1,0 +1,11 @@
+line-length = 120
+target-version = "py311"
+extend-exclude = ["frontend", "dbt"]
+[lint]
+select = ["E", "F", "B", "UP"]
+ignore = ["E701", "E702", "B008", "UP017"]
+[lint.per-file-ignores]
+"tests/**" = ["E402", "B011"]
+"backend/tests/**" = ["E402"]
+"airflow/dags/**" = ["I001"]
+"spark/streaming/job.py" = ["E402", "I001"]
