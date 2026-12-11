@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: streampulse
+    description: Operational tables written by the Spark streaming job.
+    schema: public
+    tables:
+      - name: customers
+      - name: products
+      - name: orders
+      - name: order_items
+      - name: payments
+      - name: processed_events
+        loaded_at_field: processed_at
+        freshness:
+          warn_after: {count: 30, period: minute}
+          error_after: {count: 6, period: hour}
