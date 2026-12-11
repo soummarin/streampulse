@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+body { @apply bg-surface-muted text-ink font-sans antialiased; font-feature-settings: 'tnum' 1, 'cv11' 1; }
+.num { font-variant-numeric: tabular-nums; }
