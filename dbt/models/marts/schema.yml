@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: mart_revenue_daily
+    description: Daily revenue KPIs (gross = booked orders, paid = settled payments).
+    columns:
+      - {name: order_date, tests: [unique, not_null]}
+      - {name: gross_revenue, tests: [not_null]}
+  - name: mart_product_performance
+    description: Units, revenue, views and conversion per product.
+    columns:
+      - {name: product_id, tests: [unique, not_null]}
+  - name: mart_category_sales
+    description: Daily sales per category.
+    columns:
+      - {name: category, tests: [not_null]}
+  - name: mart_customer_analytics
+    description: Customer lifetime metrics and new/returning segmentation.
+    columns:
+      - {name: customer_id, tests: [unique, not_null]}
+      - name: segment
+        tests:
+          - accepted_values: {values: ['prospect', 'new', 'returning']}
+  - name: mart_country_sales
+    columns:
+      - {name: country, tests: [unique, not_null]}
