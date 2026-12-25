@@ -2,7 +2,7 @@
 
 End-to-end real-time e-commerce analytics: a deterministic event simulator publishes to **Kafka**, **Spark Structured Streaming** validates / de-duplicates / aggregates into **PostgreSQL**, **dbt** builds marts, **Airflow** orchestrates quality checks and batch work, **FastAPI** serves the data and a **React** dashboard visualizes it live.
 
-> **Status:** All static checks, unit/contract/API tests, frontend lint/typecheck/tests/build, Spark validation & streaming-plan tests, and PostgreSQL persistence/migration checks have been verified locally (see [Verification status](#verification-status)). Only full multi-container Docker / Kafka / Airflow runtime execution remains unrun on this machine because Docker Desktop is not currently installed.
+> **Status:** GitHub Actions runs lint, unit, API, Spark and PostgreSQL integration tests, and builds the Docker images. The full multi-container stack has not been run end to end yet, including the live Kafka round trip and dbt inside Airflow (see [Verification status](#verification-status)).
 
 ## Features
 - Reproducible generator (seeded), configurable rate, invalid-event and late-event simulation, graceful shutdown
@@ -105,7 +105,8 @@ Quick version: `./scripts/validate.sh` (add `--integration` and/or `--docker`). 
 ## Verification status
 See [docs/audit.md](docs/audit.md) for the full audit and exact verification scope.
 - **Verified locally**: Python `compileall`, shell syntax (`bash -n`), YAML parsing, `ruff check .`, unit/contract/API/Spark `pytest` suite (`tests/unit`, `backend/tests`, `tests/integration/test_spark_validation.py`, `tests/integration/test_spark_streaming_plan.py`), `frontend/package-lock.json` (`./scripts/lock-frontend.sh`, `npm ci`, `eslint`, `tsc --noEmit`, `vitest`, `vite build`), and PostgreSQL 14 checks (`app.migrate`, `tests/integration/test_postgres_persistence.py`, Airflow DQ/reconciliation SQL, and FastAPI endpoints against live Postgres).
-- **Not yet executed locally**: Docker Compose validation/image builds, full multi-container stack (`docker compose up -d --build`), live Kafka round-trip (`tests/integration/test_kafka_roundtrip.py`), dbt inside Airflow, and GitHub Actions CI (Docker Desktop is not installed on this machine).
+- **Verified in GitHub Actions**: lint, unit and API tests, Spark plan and PostgreSQL integration tests, frontend checks, and Docker image builds.
+- **Not executed yet**: the full multi-container stack (`docker compose up -d --build`), the live Kafka round trip (`tests/integration/test_kafka_roundtrip.py`) and dbt inside Airflow.
 
 ## Resource usage (laptop / MacBook Air M2)
 Container memory limits total ≈ 4.9 GB (Spark 1.5 GB, Kafka 0.75 GB, Airflow 2 × 0.75 GB, Postgres 0.5 GB, rest small). Give Docker Desktop ≥ 6 GB. To run without Airflow (saves ≈ 1.5 GB): `docker compose up -d --build $(docker compose config --services | grep -v airflow)`. All images are multi-arch (arm64 native). Lower `GEN_RATE` for less load.
