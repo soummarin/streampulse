@@ -1,4 +1,3 @@
-.env
 .venv/
 __pycache__/
 *.py[cod]
@@ -13,3 +12,8 @@ dbt/target/
 dbt/dbt_packages/
 dbt/logs/
 .DS_Store
+
+# Secrets: only the template is tracked
+.env
+.env.*
+!.env.example

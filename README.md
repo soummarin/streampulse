@@ -4,6 +4,12 @@ End-to-end real-time e-commerce analytics: a deterministic event simulator publi
 
 > **Status:** GitHub Actions runs lint, unit, API, Spark and PostgreSQL integration tests, and builds the Docker images. The full multi-container stack has not been run end to end yet, including the live Kafka round trip and dbt inside Airflow (see [Verification status](#verification-status)).
 
+## Demo
+
+![StreamPulse overview, sales, products and customers pages](docs/demo/demo.gif)
+
+Dashboard and API running on data from the project's own event generator. For this recording the events were written directly to PostgreSQL, without Kafka or Spark.
+
 ## Features
 - Reproducible generator (seeded), configurable rate, invalid-event and late-event simulation, graceful shutdown
 - 5 event topics + dead-letter topic; DLQ consumer persists failures idempotently
@@ -117,9 +123,6 @@ Container memory limits total ≈ 4.9 GB (Spark 1.5 GB, Kafka 0.75 GB, Airflow 2
 - **Airflow login fails**: re-run `docker compose up airflow-init`.
 - **Port in use**: change `*_PORT` in `.env`.
 - **Reset everything**: `make reset`.
-
-## Screenshots
-_Add after first run: `docs/img/overview.png`, `docs/img/stream.png`._
 
 ## Future improvements
 Spark on a real cluster (`SPARK_MASTER`), Schema Registry/Avro, Alembic, auth on the API, dbt-backed API endpoints, Great Expectations, Prometheus/Grafana, Kubernetes manifests.
